@@ -3,7 +3,7 @@
   "name": "winara-affiliate-ai",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-05",
-  "compatibility_flags": [],
+  "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
   }
