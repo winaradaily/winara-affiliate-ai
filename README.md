@@ -2,35 +2,58 @@
 
 Independent MCP server foundation for **AFFILIATE CONTENT GENERATOR 10.7 BY WINARA**.
 
-This repository is the implementation home for WINARA's own product. It does not copy Rangga Digital Creative AI's branding, studio structure, tools, or implementation.
+This repository is the implementation home for WINARA's own product. It does not copy another creator's branding, studio structure, tools, or implementation.
 
 ## Architecture
 
-`WINARA 10.7 core` → `WINARA MCP server` → `ChatGPT / compatible MCP client`
+`Private canonical WINARA 10.7 core` → `provider-neutral execution engine` → `delivery adapters (web app first, MCP optional)`
 
-Initial hosting target: Cloudflare Workers, using the official Cloudflare Agents `createMcpHandler` and MCP Streamable HTTP transport.
+The initial MCP transport target is Cloudflare Workers using Cloudflare Agents `createMcpHandler` and the MCP TypeScript SDK v2.
 
 ## Current status
 
-This repository currently contains only the server foundation:
+This branch is still a **foundation and design stage**, not a buyer-ready product.
 
+Implemented:
 - Cloudflare Worker entry point at `src/index.ts`.
 - MCP Streamable HTTP route at `/mcp`.
-- A diagnostic tool named `winara_server_status`.
-- Build and deployment configuration.
+- Diagnostic tool `winara_server_status` only.
+- Cloudflare MCP runtime compatibility flag `nodejs_compat`.
+- Core capability traceability map.
+- Proposed non-overlapping MCP tool contracts.
+- Public-repository and proprietary-core security boundary.
+- Free-user delivery decision: web app primary; MCP optional.
 
-**The affiliate generator is not integrated yet.** The diagnostic tool is not a content-generation tool. Do not distribute this endpoint to buyers or describe it as a finished product.
+Not implemented or verified:
+- Approved 10.7 execution runtime.
+- Product Intake and Human Script Execution addenda integration.
+- Model provider adapter or model API billing.
+- Authentication, membership licensing, quotas, revocation, privacy/retention controls.
+- Automated regression tests, dependency install, typecheck, local MCP Inspector tests.
+- Cloudflare deployment.
+
+**The diagnostic tool does not generate affiliate content.** Do not distribute this endpoint to buyers or describe it as a finished product.
+
+## Key design documents
+
+- [10.7 core traceability](docs/10.7-core-traceability.md)
+- [MCP tool contracts](docs/mcp-tool-contracts.md)
+- [Public repository and core-IP boundary](docs/public-repository-security-boundary.md)
+- [Free-user delivery strategy](docs/free-user-delivery-strategy.md)
+- [Distribution compatibility](docs/distribution-compatibility.md)
 
 ## Development sequence
 
-1. Preserve and obtain the exact approved WINARA 10.7 master core.
-2. Map the 10.7 workflow into MCP tools/resources without dropping its existing rules or capabilities.
-3. Audit tool boundaries, descriptions, input/output schemas, and instruction conflicts.
-4. Add automated tests for product intake, research decisions, hooks, scripts, captions, claim safety, and platform formatting.
-5. Run local MCP protocol and behavior tests.
-6. Deploy to a private/staging Cloudflare Worker and verify with a separate client account.
-7. Add buyer authentication/licensing, usage limits, revocation, and operational logging.
-8. Only then prepare member onboarding and sales distribution.
+1. Keep the approved master prompt and addenda immutable and private.
+2. Audit the Product Intake and Human Script Execution addenda against the master.
+3. Implement a provider-neutral strategy runtime with explicit versioning.
+4. Add regression tests for every capability in the traceability map.
+5. Validate the MCP adapter locally with typecheck and MCP Inspector.
+6. Build the primary mobile-friendly web app for buyers including ChatGPT Free users.
+7. Decide model provider, API cost owner, quotas and privacy rules before any paid inference.
+8. Add authentication, membership entitlement, rate limits, revocation and admin controls.
+9. Deploy only to private staging, then test with separate accounts/devices.
+10. Publish onboarding only after the release gates pass.
 
 ## Local development
 
@@ -53,12 +76,13 @@ npx wrangler login
 npm run deploy
 ```
 
-Do not deploy publicly until the approved 10.7 core and access-control design have passed review.
+Do not deploy publicly until the approved 10.7 core, access-control design and regression suite have passed review.
 
 ## Security and product integrity
 
-- Never commit API keys, buyer tokens, passwords, or Cloudflare secrets.
-- Do not store buyer credentials in source code.
+- This repository is public: never commit the full proprietary 10.7 master or private module addenda.
+- Never commit API keys, buyer tokens, passwords, license keys or Cloudflare secrets.
+- Never store buyer credentials in source code.
 - Do not expose paid generation tools before licensing and authorization are implemented.
 - Do not silently modify the approved 10.7 strategy core during server integration.
-- Keep strategy logic, transport plumbing, and licensing as separate layers.
+- Keep strategy logic, model execution, transport plumbing and licensing as separate layers.
