@@ -16,7 +16,7 @@ function createServer() {
     {
       description:
         "Checks the WINARA MCP server foundation and reports which product components are ready. This does not generate affiliate content.",
-      inputSchema: {}
+      inputSchema: z.object({})
     },
     async () => ({
       content: [
